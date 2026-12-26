@@ -788,7 +788,7 @@ jobs:
           apt install -y bison git ruby
           # The Meson version provided by APT is too old so we install Meson using pip instead
           apt install -y python3-pip
-          pip3 install --break-system-packages meson
+          pip3 install --break-system-packages meson==1.12.1
           # For the host-side unit tests (switch/tests)
           apt install -y g++ libsdl2-dev pkg-config
 
