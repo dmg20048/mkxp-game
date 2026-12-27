@@ -861,6 +861,8 @@ extern "C" {
     extern char **__system_argv;
 }
 // Writes the chosen game directory to out. Returns false if the user quit.
+extern "C" bool switch_pick_game(char *out, size_t outSize) {
+    
 if (__system_argc > 0 && __system_argv && __system_argv[0]) {
     std::string name = __system_argv[0];
     name = name.substr(name.find_last_of("/:") + 1);
