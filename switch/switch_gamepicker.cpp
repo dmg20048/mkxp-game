@@ -856,14 +856,24 @@ bool resolvePickedGame(const GameEntry &g, std::string &out, bool consoleOpen) {
 }
 
 } // namespace
-
+extern "C" {
+    extern int __system_argc;
+    extern char **__system_argv;
+}
 // Writes the chosen game directory to out. Returns false if the user quit.
-extern "C" bool switch_pick_game(char *out, size_t outSize) {
-    if (FILE *f = fopen(GAMES_ROOT "/Hylics/Game.ini", "rb")) {
+if (__system_argc > 0 && __system_argv && __system_argv[0]) {
+    std::string name = __system_argv[0];
+    name = name.substr(name.find_last_of("/:") + 1);
+    name = name.substr(0, name.find_last_of('.'));
+
+    std::string dir = std::string(GAMES_ROOT) + "/" + name;
+
+    if (FILE *f = fopen((dir + "/Game.ini").c_str(), "rb")) {
         fclose(f);
-        snprintf(out, outSize, "%s", GAMES_ROOT "/Hylics");
+        snprintf(out, outSize, "%s", dir.c_str());
         return true;
     }
+}
     std::vector<GameEntry> games = scanGames();
 
     // Old layout: the game itself sits directly in GAMES_ROOT. It's listed
